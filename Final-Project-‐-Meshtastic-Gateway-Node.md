@@ -1,11 +1,19 @@
 
-## Project Overview
-
-TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to your project.
-
 ## Overview
 
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
+For this project I have decided to create a Linux-based gateway node that connects to and acts as a member of the meshtastic mesh network. I've been wanting to experiment and help contribute to the construction of this network for a long time, and this project would serve as a first step to a deeper understanding of how the network functions. The end goal is to have a custom built, functioning gateway node with a repeatable recipe that others can use to build their own, or to use as a starting point for their own project.
+
+### Basic Design
+
+The gateway node will consist of three major functional components:
+* A LoRA radio that will communicate on the meshtastic network using the 900Mhz unlicensed spectrum available in the US.
+* A GPS module that will provide location information and a precise timing source for the software
+* A single board computer with GPIO that will integrate all of the hardware and run the software that controls the hardware components
+* An OLED display that will provide live status and connection information from the other components.
+
+### Hardware Components
+
+### Software Requirements
 
 ## Target Build System
 
@@ -53,5 +61,3 @@ TBD: list members. List high level role in the project for each member
 ## Schedule Page
 
 TBD: Include link to shared schedule wiki page below.
-
-Footer
