@@ -88,7 +88,7 @@ flowchart LR
 
 ## Target Build System
 
-TBD: Mention whether you plan to use buildroot or Yocto.
+The target build system will use Yocto to create the Linux image. The expected artifacts are images for both the Raspberry Pi and for QEMU.
 
 ## Hardware Platform
 
@@ -124,10 +124,7 @@ We request X additional repositories for application Y and Z.
 
 ## Group Overview
 
-TBD: Fill in this section for group projects, delete it for individual projects
-Team project members:
-
-TBD: list members. List high level role in the project for each member
+N/A
 
 ## Schedule Page
 
