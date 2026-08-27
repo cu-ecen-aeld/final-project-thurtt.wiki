@@ -28,17 +28,12 @@ The hardware components used for this project consist of the following:
 ### System Architecture
 
 ```mermaid
----
-config:
-  layout: elk
----
 flowchart TB
-    PoEInjector["PoE Injector"] -- Power over Ethernet --> RaspberryPi["Raspberry Pi 4"]
-    RaspberryPi -- SPI --> SX1262["SX1262 HAT<br>LoRa Radio"] & OLED["SSD1351 OLED Display"]
+    PoEInjector["PoE Injector"] --> RaspberryPi["Raspberry Pi 4"]
+    RaspberryPi -- SPI --> SX1262["SX1262 HAT<br>LoRa Radio"] 
+    RaspberryPi -- SPI --> OLED["SSD1351 OLED Display"]
     RaspberryPi -- UART --> GNSSHat["GNSS HAT<br>GPS Module"]
-    SX1262 -- LoRa RF --> MeshNetwork["Meshtastic LoRa<br>Mesh Network"]
-    GNSSHat -- GPS data --> RaspberryPi
-    RaspberryPi -- Display data --> OLED
+    SX1262 -- LoRa --> MeshNetwork["Meshtastic LoRa<br>Mesh Network"]
 
      PoEInjector:::power
      RaspberryPi:::sbc
@@ -52,15 +47,44 @@ flowchart TB
     classDef display stroke:#64A0A7,fill:#80ced7
     classDef power stroke:#6E546A,fill:#8e6c88
     classDef network stroke:#6E546A,fill:#8e6c88
-    style PoEInjector color:#ffffff
-    style RaspberryPi color:#ffffff
-    style SX1262 color:#ffffff
-    style OLED color:#ffffff
-    style GNSSHat color:#fffff
-    style MeshNetwork color:#ffffff
-    linkStyle 1 stroke:#000000
+    
+    style RaspberryPi color:#000000
+    style SX1262 color:#000000
+    style GNSSHat color:#000000
+    style OLED color:#000000
+
 ```
 
+```mermaid
+flowchart LR
+    subgraph Software["Raspberry Pi 4 Software"]
+        Meshtasticd["meshtasticd<br/>Meshtastic Service"]:::sbc
+        Chronyc["chronyc<br/>Time Synchronization"]:::sbc
+        MeshStatusd["mesh_statusd<br/>Status Service"]:::power
+        Linux["Linux System<br/>Metrics and State"]:::power
+    end
+
+    subgraph Hardware["Gateway Hardware"]
+        GPS["GNSS HAT<br/>GPS Module"]:::gnss
+        LoRa["SX1262 HAT<br/>LoRa Radio"]:::lora
+        OLED["SSD1351 OLED Display"]:::display
+    end
+
+
+
+    GPS -->|GPS data| Meshtasticd
+    LoRa -->|LoRa radio interface| Meshtasticd
+    GPS -->|Time reference| Chronyc
+    Meshtasticd -->|Mesh and node data| MeshStatusd
+    Linux -->|System status data| MeshStatusd
+    MeshStatusd -->|Status information| OLED
+
+    classDef sbc stroke:#9FAAAB,fill:#ccdbdc,color:#1c2d37
+    classDef lora stroke:#64A0A7,fill:#80ced7,color:#1c2d37
+    classDef gnss stroke:#64A0A7,fill:#80ced7,color:#1c2d37
+    classDef display stroke:#64A0A7,fill:#80ced7,color:#1c2d37
+    classDef power stroke:#6E546A,fill:#8e6c88,color:#ffffff
+```
 
 ## Target Build System
 
