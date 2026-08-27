@@ -13,7 +13,54 @@ The gateway node will consist of three major functional components:
 
 ### Hardware Components
 
+The hardware components used for this project consist of the following:
+* Raspberry Pi 4 single board computer
+* MAX-M8Q-0 GNSS/GPS Hat for Raspberry Pi
+* SX1262 LoRA Hat module for Raspberry Pi
+* SSD1351 OLED module w/ SPI interface
+* PoE Splitter
+
 ### Software Requirements
+* meshtasticd -- https://meshtastic.org/docs/meshtasticd/
+* chronyc -- Enables GPS based clock synchronization
+* mesh_status -- A custom daemon that queries the status of the mesh network and updates the oled display
+
+### System Architecture
+
+```mermaid
+---
+config:
+  layout: elk
+---
+flowchart TB
+    PoEInjector["PoE Injector"] -- Power over Ethernet --> RaspberryPi["Raspberry Pi 4"]
+    RaspberryPi -- SPI --> SX1262["SX1262 HAT<br>LoRa Radio"] & OLED["SSD1351 OLED Display"]
+    RaspberryPi -- UART --> GNSSHat["GNSS HAT<br>GPS Module"]
+    SX1262 -- LoRa RF --> MeshNetwork["Meshtastic LoRa<br>Mesh Network"]
+    GNSSHat -- GPS data --> RaspberryPi
+    RaspberryPi -- Display data --> OLED
+
+     PoEInjector:::power
+     RaspberryPi:::sbc
+     SX1262:::lora
+     OLED:::display
+     GNSSHat:::gnss
+     MeshNetwork:::network
+    classDef sbc stroke:#9FAAAB,fill:#ccdbdc
+    classDef lora stroke:#64A0A7,fill:#80ced7
+    classDef gnss stroke:#64A0A7,fill:#80ced7
+    classDef display stroke:#64A0A7,fill:#80ced7
+    classDef power stroke:#6E546A,fill:#8e6c88
+    classDef network stroke:#6E546A,fill:#8e6c88
+    style PoEInjector color:#ffffff
+    style RaspberryPi color:#ffffff
+    style SX1262 color:#ffffff
+    style OLED color:#ffffff
+    style GNSSHat color:#fffff
+    style MeshNetwork color:#ffffff
+    linkStyle 1 stroke:#000000
+```
+
 
 ## Target Build System
 
