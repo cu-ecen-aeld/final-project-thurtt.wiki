@@ -149,4 +149,4 @@ N/A
 
 ## Schedule Page
 
-TBD: Include link to shared schedule wiki page below.
+https://github.com/users/thurtt/projects/2
