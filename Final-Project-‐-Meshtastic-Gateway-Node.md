@@ -1,15 +1,15 @@
 
 ## Overview
 
-For this project I have decided to create a Linux-based gateway node that connects to and acts as a member of the meshtastic mesh network. I've been wanting to experiment and help contribute to the construction of this network for a long time, and this project would serve as a first step to a deeper understanding of how the network functions. The end goal is to have a custom built, functioning gateway node with a repeatable recipe that others can use to build their own, or to use as a starting point for their own project.
+For this project, I have decided to create a Linux-based gateway node that connects to and acts as a member of the Meshtastic mesh network. I've been wanting to experiment and help contribute to the construction of this network for a long time, and this project would serve as a first step to a deeper understanding of how the network functions. The end goal is to have a custom-built, functioning gateway node with a repeatable recipe that others can use to build their own, or to use as a starting point for their own project.
 
 ### Basic Design
 
-The gateway node will consist of three major functional components:
-* A LoRA radio that will communicate on the meshtastic network using the 900Mhz unlicensed spectrum available in the US.
+The gateway node will consist of four major functional components:
+* A LoRA radio that will communicate on the Meshtastic network using the 900MHz unlicensed spectrum available in the US
 * A GPS module that will provide location information and a precise timing source for the software
 * A single board computer with GPIO that will integrate all of the hardware and run the software that controls the hardware components
-* An OLED display that will provide live status and connection information from the other components.
+* An OLED display that will provide live status and connection information from the other components
 
 ### Hardware Components
 
@@ -21,15 +21,17 @@ The hardware components used for this project consist of the following:
 * PoE Splitter
 
 ### Software Requirements
-* meshtasticd -- Primary service controling the mesh network
-* chronyc -- Enables GPS based clock synchronization
-* mesh_statusd -- A daemon that queries the status of the mesh network and updates the oled display
+* **meshtasticd:** Primary service controlling the mesh network
+* **chronyc:** Enables GPS based clock synchronization
+* **mesh_statusd:** A daemon that queries the status of the mesh network and updates the OLED display
 
 ### System Architecture
 
 #### Hardware Architecture
 
-The hardware design mainly consists of off-the-shelf modules that easily connect to the Raspberry Pi. This makes the entire system easy to assemble and will allow more focus on integrating the software of the various system components. The LoRA radio module is a Raspberry Pi HAT that physically attaches to the GPIO pins of the Raspberry Pi 4 board. It uses SPI to communicate with the Pi board and provides all connectivity to the mesh network. The GNSS module is also a HAT module that can attach to the Pi Board, but it can also be wired in as a standalone module if there is a compatibility issue between the two HATs. The GPS module communicates using UART over a usb connection, so there are lots of options for integration with the system. The final main component is the OLED display. This display will also use SPI, and there's a C library with a number of included fonts which should make integration straightforward. The entire system is powered by power over ethernet to allow for flexible placement. This gateway node will eventually also serve as a route to the internet, but that is beyond the scope of this project. The diagram below illustrates the hardware components of the system and how they're connected.
+The hardware design mainly consists of off-the-shelf modules that easily connect to the Raspberry Pi. This makes the entire system easy to assemble and will allow more focus on integrating the software of the various system components. The LoRA radio module is a Raspberry Pi HAT that physically attaches to the GPIO pins of the Raspberry Pi 4 board. It uses SPI to communicate with the Pi board and provides all connectivity to the mesh network. 
+
+The GNSS/GPS module is also a HAT that can attach to the Pi Board, but it can also be wired in as a standalone module if there is a compatibility issue between the two HATs. The GPS module communicates using UART over a USB connection, so there are lots of options for integration with the system. The final main component is the OLED display. This display will also use SPI, and there's a C library with a number of included fonts which should make integration straightforward. The entire system is powered by power over ethernet to allow for flexible placement. This gateway node will eventually also serve as a route to the internet, but that is beyond the scope of this project. The diagram below illustrates the hardware components of the system and how they're connected.
 
 ```mermaid
 flowchart TB
@@ -59,16 +61,15 @@ flowchart TB
 
 ```
 
-
 #### Software Architecture
 
 The software used on and built for this system will be used to integrate all of the hardware components and provide system and network status to provide information on how the node is operating on the mesh network. The software will be packaged as an installable OS image, and all of the components will be included on that image. It won't be necessary to build or configure any software once the image is installed. Most of the meshstastic functionality will be provided by the `meshtasticd` service. This service will interface with the LoRA radio and manage all connections to the network. It will also interface with the GPS module to provide precise location information. 
 
 System timing will be precisely controlled using the `chronyc` service which will use the GPS module to sync the system clock to microsecond accuracy. This is necessary to ensure the proper timing behavior of any of the wireless protocols being used.
 
-Most of the custom software will be built around the OLED display. The `mesh_statusd` will be a bespoke service that collects information about the state of the mesh network and the overall system, and renders it on the OLED display so that someone can quickly get information about the system without have to connect using more invasive means like SSH or serial. This service will run as a normal daemon, and run upon system startup.
+Most of the custom software will be built around the OLED display. The `mesh_statusd` will be a bespoke service that collects information about the state of the mesh network and the overall system, and renders it on the OLED display so that someone can quickly get information about the system without having to connect using more invasive means like SSH or serial. This service will run as a normal daemon, and run upon system startup.
 
-The diagram below illustrates how all of the software components of the system will interact with eachother.
+The diagram below illustrates how all of the software components of the system will interact with each other.
 
 ```mermaid
 flowchart LR
@@ -101,13 +102,20 @@ flowchart LR
     classDef power stroke:#6E546A,fill:#8e6c88,color:#ffffff
 ```
 
+#### Testing and Validation
+
+The testing and validation will occur at three different layers:
+* mesh_statusd will have unit tests that will run automatically to validate the code
+* The linux system will be checked after image installation to ensure all services are running and in good health
+* The functionality of the entire system will be tested manually using another Meshtastic device to verify wireless connectivity. The time sync will be tested against a known accurate clock
+
 ## Target Build System
 
 The target build system will use Yocto to create the Linux image. The expected artifacts are images for both the Raspberry Pi and for QEMU.
 
 ## Hardware Platform
 
-The hardware platform will be a Raspberry Pi 4b single board computer. It has the performance, reliability and ease of integration that makes it a great fit for this project
+The hardware platform will be a Raspberry Pi 4B single board computer. It has the performance, reliability and ease of integration that makes it a great fit for this project
 
 ## Open Source Projects Used
 
@@ -118,11 +126,11 @@ Beyond Yocto and open source packages that are bundled with Yocto, I'll be using
 
 ## Previously Discussed Content
 
-I plan to use a number of the yocto build utilities that were used for the assignments in ECEA-5306. At this point, I don't believe I'll need to use any other content from previous classes and/or lectures.
+I plan to use a number of the Yocto build utilities that were used for the assignments in ECEA-5306. At this point, I don't believe I'll need to use any other content from previous classes and/or lectures.
 
 ## New Content
 
-Most of the new content that I will be covering will around integrating wireless radios and GPS communication
+Most of the new content that I will be covering will be centered around integrating wireless radios and GPS communication technologies into a customized embedded Linux platform
 
 ## Shared Material
 
