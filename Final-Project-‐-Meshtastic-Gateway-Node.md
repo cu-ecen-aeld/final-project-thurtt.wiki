@@ -21,11 +21,15 @@ The hardware components used for this project consist of the following:
 * PoE Splitter
 
 ### Software Requirements
-* meshtasticd -- https://meshtastic.org/docs/meshtasticd/
+* meshtasticd -- Primary service controling the mesh network
 * chronyc -- Enables GPS based clock synchronization
-* mesh_status -- A custom daemon that queries the status of the mesh network and updates the oled display
+* mesh_statusd -- A daemon that queries the status of the mesh network and updates the oled display
 
 ### System Architecture
+
+#### Hardware Architecture
+
+The hardware design mainly consists of off-the-shelf modules that easily connect to the Raspberry Pi. This makes the entire system easy to assemble and will allow more focus on integrating the software of the various system components. The LoRA radio module is a Raspberry Pi HAT that physically attaches to the GPIO pins of the Raspberry Pi 4 board. It uses SPI to communicate with the Pi board and provides all connectivity to the mesh network. The GNSS module is also a HAT module that can attach to the Pi Board, but it can also be wired in as a standalone module if there is a compatibility issue between the two HATs. The GPS module communicates using UART over a usb connection, so there are lots of options for integration with the system. The final main component is the OLED display. This display will also use SPI, and there's a C library with a number of included fonts which should make integration straightforward. The entire system is powered by power over ethernet to allow for flexible placement. This gateway node will eventually also serve as a route to the internet, but that is beyond the scope of this project. The diagram below illustrates the hardware components of the system and how they're connected.
 
 ```mermaid
 flowchart TB
@@ -54,6 +58,17 @@ flowchart TB
     style OLED color:#000000
 
 ```
+
+
+#### Software Architecture
+
+The software used on and built for this system will be used to integrate all of the hardware components and provide system and network status to provide information on how the node is operating on the mesh network. The software will be packaged as an installable OS image, and all of the components will be included on that image. It won't be necessary to build or configure any software once the image is installed. Most of the meshstastic functionality will be provided by the `meshtasticd` service. This service will interface with the LoRA radio and manage all connections to the network. It will also interface with the GPS module to provide precise location information. 
+
+System timing will be precisely controlled using the `chronyc` service which will use the GPS module to sync the system clock to microsecond accuracy. This is necessary to ensure the proper timing behavior of any of the wireless protocols being used.
+
+Most of the custom software will be built around the OLED display. The `mesh_statusd` will be a bespoke service that collects information about the state of the mesh network and the overall system, and renders it on the OLED display so that someone can quickly get information about the system without have to connect using more invasive means like SSH or serial. This service will run as a normal daemon, and run upon system startup.
+
+The diagram below illustrates how all of the software components of the system will interact with eachother.
 
 ```mermaid
 flowchart LR
@@ -92,35 +107,33 @@ The target build system will use Yocto to create the Linux image. The expected a
 
 ## Hardware Platform
 
-TBD: Mention hardware platform you plan to use. Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
-
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
+The hardware platform will be a Raspberry Pi 4b single board computer. It has the performance, reliability and ease of integration that makes it a great fit for this project
 
 ## Open Source Projects Used
 
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+Beyond Yocto and open source packages that are bundled with Yocto, I'll be using the following open source projects:
+* meshtasticd - Meshtastic service (GPLv3 License) https://github.com/meshtastic/meshtastic
+* chronyc - Chrony timesync client (GPLv2 License) https://gitlab.com/chrony/chrony
+* GeckoOS SSD1351 library - A C library for the SSD1351 chip used in the OLED display (MIT License) https://github.com/Gecko05/SSD1351-Driver-Library
 
 ## Previously Discussed Content
 
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+I plan to use a number of the yocto build utilities that were used for the assignments in ECEA-5306. At this point, I don't believe I'll need to use any other content from previous classes and/or lectures.
 
 ## New Content
 
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+Most of the new content that I will be covering will around integrating wireless radios and GPS communication
 
 ## Shared Material
 
-TBD: Detail any portion of the project leveraged from other coursework or using [components from previous semesters](https://github.com/cu-ecen-5013/buildroot-assignments-base/wiki) by yourself or others.
+N/A
 
 ## Source Code Organization
 
-TBD: Modify the content below:
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+Buildroot or Yocto Repository will be hosted at https://github.com/cu-ecen-aeld/final-project-thurtt
 
-ApplicationX code will be hosted in in a repository at [TBD]
-
-We request X additional repositories for application Y and Z.
+mesh_statusd code will be hosted in in a repository at https://github.com/thurtt/mesh_statusd
 
 ## Group Overview
 
