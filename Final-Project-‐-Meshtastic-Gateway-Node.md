@@ -134,12 +134,12 @@ Most of the new content that I will be covering will be centered around integrat
 
 ## Shared Material
 
-N/A
+No shared material from previous courses has been identified that will be used in this project
 
 ## Source Code Organization
 
 
-Buildroot or Yocto Repository will be hosted at https://github.com/cu-ecen-aeld/final-project-thurtt
+The Yocto Repository will be hosted at https://github.com/cu-ecen-aeld/final-project-thurtt
 
 mesh_statusd code will be hosted in in a repository at https://github.com/thurtt/mesh_statusd
 
