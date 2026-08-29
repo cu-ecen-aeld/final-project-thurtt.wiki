@@ -149,4 +149,4 @@ N/A
 
 ## Schedule Page
 
-https://github.com/users/thurtt/projects/2/views/7
+https://github.com/users/thurtt/projects/2
