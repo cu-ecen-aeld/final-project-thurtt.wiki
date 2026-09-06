@@ -39,6 +39,7 @@ flowchart TB
     RaspberryPi -- SPI --> SX1262["SX1262 HAT<br>LoRa Radio"] 
     RaspberryPi -- SPI --> OLED["SSD1351 OLED Display"]
     RaspberryPi -- UART --> GNSSHat["GNSS HAT<br>GPS Module"]
+    RaspberryPi -- TTL --> Console["Serial Console"]
     SX1262 -- LoRa --> MeshNetwork["Meshtastic LoRa<br>Mesh Network"]
 
      PoEInjector:::power
@@ -47,12 +48,14 @@ flowchart TB
      OLED:::display
      GNSSHat:::gnss
      MeshNetwork:::network
+     Console:::console
     classDef sbc stroke:#9FAAAB,fill:#ccdbdc
     classDef lora stroke:#64A0A7,fill:#80ced7
     classDef gnss stroke:#64A0A7,fill:#80ced7
     classDef display stroke:#64A0A7,fill:#80ced7
     classDef power stroke:#6E546A,fill:#8e6c88
     classDef network stroke:#6E546A,fill:#8e6c88
+    classDef console stroke:#6E546A,fill:#8e6c88
     
     style RaspberryPi color:#000000
     style SX1262 color:#000000
@@ -63,10 +66,10 @@ flowchart TB
 
 #### Software Architecture
 
-The software used on and built for this system will be used to integrate all of the hardware components and provide system and network status to provide information on how the node is operating on the mesh network. The software will be packaged as an installable OS image, and all of the components will be included on that image. It won't be necessary to build or configure any software once the image is installed. Most of the meshstastic functionality will be provided by the `meshtasticd` service. This service will interface with the LoRA radio and manage all connections to the network. It will also interface with the GPS module to provide precise location information. 
+The software used on and built for this system will be used to integrate all of the hardware components and provide system and network status to provide information on how the node is operating on the mesh network. The software will be packaged as an installable OS image, and all of the components will be included on that image. The Raspberry Pi will use a TTL to USB serial console to allow for system administration without a display or connection to the network. It won't be necessary to build or configure any software once the image is installed. Most of the meshstastic functionality will be provided by the `meshtasticd` service. This service will interface with the LoRA radio and manage all connections to the network. It will also interface with the GPS module to provide location information. 
 
 System timing will be precisely controlled using the `chronyc` service which will use the GPS module to sync the system clock to microsecond accuracy. This is necessary to ensure the proper timing behavior of any of the wireless protocols being used.
-
+ 
 Most of the custom software will be built around the OLED display. The `mesh_statusd` will be a bespoke service that collects information about the state of the mesh network and the overall system, and renders it on the OLED display so that someone can quickly get information about the system without having to connect using more invasive means like SSH or serial. This service will run as a normal daemon, and run upon system startup.
 
 The diagram below illustrates how all of the software components of the system will interact with each other.
@@ -121,6 +124,7 @@ The hardware platform will be a Raspberry Pi 4B single board computer. It has th
 
 Beyond Yocto and open source packages that are bundled with Yocto, I'll be using the following open source projects:
 * meshtasticd - Meshtastic service (GPLv3 License) https://github.com/meshtastic/meshtastic
+* meshtasticd Yocto - A bitbake recipe for meshtasticd (GPLv3 License) https://github.com/buildroot-meshtastic/meta-meshtastic
 * chronyc - Chrony timesync client (GPLv2 License) https://gitlab.com/chrony/chrony
 * GeckoOS SSD1351 library - A C library for the SSD1351 chip used in the OLED display (MIT License) https://github.com/Gecko05/SSD1351-Driver-Library
 
