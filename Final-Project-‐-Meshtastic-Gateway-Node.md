@@ -16,7 +16,8 @@ The gateway node will consist of four major functional components:
 The hardware components used for this project consist of the following:
 * Raspberry Pi 4 single board computer
 * MAX-M8Q-0 GNSS/GPS Hat for Raspberry Pi
-* SX1262 LoRA Hat module for Raspberry Pi
+* ~~SX1262 LoRA Hat module for Raspberry Pi~~
+* RFM95W LoRA Hat module for Raspberry Pi. The module above will not work with meshtasticd.
 * SSD1351 OLED module w/ SPI interface
 * PoE Splitter
 
@@ -150,6 +151,11 @@ mesh_statusd code will be hosted in in a repository at https://github.com/thurtt
 ## Group Overview
 
 N/A
+
+## Blockers
+
+Currently blocked on integrating meshtasticd with the radio hardware. I ordered a new hat, and will have to work on other components while waiting for it to arrive. This will result in re-arranging sprint goals. See Issue https://github.com/thurtt/mesh_statusd/issues/15
+
 
 ## Schedule Page
 
