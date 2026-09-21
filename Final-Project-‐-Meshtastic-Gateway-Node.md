@@ -154,7 +154,7 @@ N/A
 
 ## Blockers
 
-Currently blocked on integrating meshtasticd with the radio hardware. I ordered a new hat, and will have to work on other components while waiting for it to arrive. This will result in re-arranging sprint goals. See Issue https://github.com/thurtt/mesh_statusd/issues/15
+~~Currently blocked on integrating meshtasticd with the radio hardware. I ordered a new hat, and will have to work on other components while waiting for it to arrive. This will result in re-arranging sprint goals. See Issue https://github.com/thurtt/mesh_statusd/issues/15~~ (Resolved)
 
 
 ## Schedule Page
