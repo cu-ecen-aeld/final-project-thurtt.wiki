@@ -23,7 +23,7 @@ The hardware components used for this project consist of the following:
 
 ### Software Requirements
 * **meshtasticd:** Primary service controlling the mesh network
-* **chronyc:** Enables GPS based clock synchronization
+* **chrony:** Enables GPS based clock synchronization
 * **mesh_statusd:** A daemon that queries the status of the mesh network and updates the OLED display
 
 ### System Architecture
@@ -127,11 +127,14 @@ Beyond Yocto and open source packages that are bundled with Yocto, I'll be using
 * meshtasticd - Meshtastic service (GPLv3 License) https://github.com/meshtastic/meshtastic
 * meshtasticd Yocto - A bitbake recipe for meshtasticd (GPLv3 License) https://github.com/buildroot-meshtastic/meta-meshtastic
 * chronyc - Chrony timesync client (GPLv2 License) https://gitlab.com/chrony/chrony
-* GeckoOS SSD1351 library - A C library for the SSD1351 chip used in the OLED display (MIT License) https://github.com/Gecko05/SSD1351-Driver-Library
+* ~~GeckoOS SSD1351 library - A C library for the SSD1351 chip used in the OLED display (MIT License) https://github.com/Gecko05/SSD1351-Driver-Library~~
+* Waveshare OLED examples - OLED example code for the RGB OLED display. This library has a permissive license and was more complete than the GeckoOS library https://files.waveshare.com/upload/2/2c/OLED_Module_Code.7z
 
 ## Previously Discussed Content
 
 I plan to use a number of the Yocto build utilities that were used for the assignments in ECEA-5306. At this point, I don't believe I'll need to use any other content from previous classes and/or lectures.
+
+I used the daemon code from ECEA-5306: https://github.com/cu-ecen-aeld/assignments-3-and-later-thurtt/tree/main/server
 
 ## New Content
 
@@ -154,7 +157,7 @@ N/A
 
 ## Blockers
 
-Currently blocked on integrating meshtasticd with the radio hardware. I ordered a new hat, and will have to work on other components while waiting for it to arrive. This will result in re-arranging sprint goals. See Issue https://github.com/thurtt/mesh_statusd/issues/15
+~~Currently blocked on integrating meshtasticd with the radio hardware. I ordered a new hat, and will have to work on other components while waiting for it to arrive. This will result in re-arranging sprint goals. See Issue https://github.com/thurtt/mesh_statusd/issues/15~~ (Resolved)
 
 
 ## Schedule Page
