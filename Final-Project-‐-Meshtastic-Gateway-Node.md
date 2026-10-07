@@ -163,3 +163,16 @@ N/A
 ## Schedule Page
 
 https://github.com/users/thurtt/projects/2
+
+## Student Video Demos
+
+https://github.com/cu-ecen-aeld/final-project-thurtt/wiki/Thomas-Hurtt's-Final-Project-Video
+
+## Future Work
+
+* Add more metrics to the OLED status display
+* Resolve a few minor bugs:
+  * Sometimes the connection to the meshtastic API times out. I'm not sure why that is, but it may require an upgrade to the latest version
+  * The radio configuration one-shot service doesn't appear to set all of the radio configuration parameters on the first boot
+* Review security and close up some security holes before putting the gateway into service
+* Create a guide so people interested in the meshtastic network can use it to build their own gateway
