@@ -4,11 +4,11 @@ This page is an overview of the Meshtastic Gateway project for ECEA-5307
 
 ## Video Outline
 
-See <TODO: insert link to video>
+See: [Meshtastic Final Project Demo Video](https://drive.google.com/file/d/1RZzsqz-fH1Z5Z7m9keThzyzymNKU4SmF/view?usp=sharing)
 
 The video demonstrates:
   * A short overview of the hardware components
-  * The startup process of the Meshtastic gateway
+  * PoE and Raspberry Pi connection
   * GPS Module
   * Status OLED
   * UART terminal interface
